@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía del Sol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .infografia {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Header de la infografía */
+        .header-infografia {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff9a00 50%, #ffb700 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-infografia::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .header-infografia h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .header-infografia p {
+            font-size: 1.5rem;
+            color: #fff9e6;
+            font-weight: 500;
+        }
+
+        /* Sección principal */
+        .seccion-principal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .col-izq {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe4b3 100%);
+            padding: 3rem;
+        }
+
+        .col-der {
+            background: linear-gradient(135deg, #e6f7ff 0%, #b3e0ff 100%);
+            padding: 3rem;
+        }
+
+        /* Sol central animado */
+        .sol-central {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ff9800 50%, #ff5722 100%);
+            border-radius: 50%;
+            margin: 2rem auto;
+            box-shadow: 0 0 80px rgba(255, 152, 0, 0.8),
+                        0 0 120px rgba(255, 152, 0, 0.6),
+                        0 0 160px rgba(255, 152, 0, 0.4);
+            animation: rotar-brillar 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes rotar-brillar {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 80px rgba(255, 152, 0, 0.8);
+            }
+            50% { 
+                transform: scale(1.1) rotate(180deg);
+                box-shadow: 0 0 120px rgba(255, 152, 0, 1);
+            }
+        }
+
+        .sol-central::before {
+            content: '☀️';
+            position: absolute;
+            font-size: 8rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Estadísticas en grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #ff6b00;
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);
+        }
+
+        .stat-numero {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff4500;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Capas del Sol */
+        .capas-visuales {
+            margin: 2rem 0;
+        }
+
+        .capa-visual {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .capa-visual:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .capa-color {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .capa-1 { background: linear-gradient(135deg, #ff4500, #ff6b00); }
+        .capa-2 { background: linear-gradient(135deg, #ff6b00, #ff9a00); }
+        .capa-3 { background: linear-gradient(135deg, #ff9a00, #ffb700); }
+        .capa-4 { background: linear-gradient(135deg, #ffeb3b, #ffd700); }
+        .capa-5 { background: linear-gradient(135deg, #ff6b6b, #ff8787); }
+        .capa-6 { background: linear-gradient(135deg, #e6e6e6, #ffffff); }
+
+        .capa-info h3 {
+            font-size: 1.2rem;
+            color: #ff4500;
+            margin-bottom: 0.3rem;
+        }
+
+        .capa-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Datos curiosos */
+        .dato-curioso {
+            background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 12px;
+            border-left: 5px solid #1e90ff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dato-curioso::before {
+            content: '💡';
+            font-size: 2rem;
+            margin-right: 1rem;
+            vertical-align: middle;
+        }
+
+        .dato-curioso strong {
+            color: #1e90ff;
+            font-size: 1.1rem;
+        }
+
+        /* Comparación visual */
+        .comparacion {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .comparacion h2 {
+            color: #ff6b00;
+            margin-bottom: 2rem;
+        }
+
+        .planetas-comparacion {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin-top: 2rem;
+        }
+
+        .planeta-item {
+            text-align: center;
+        }
+
+        .planeta-circulo {
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sol-comparacion {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #ffeb3b, #ff9800);
+        }
+
+        .tierra-comparacion {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #4facfe, #00f2fe);
+        }
+
+        .jupiter-comparacion {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #c19e67, #8b7355);
+        }
+
+        /* Footer colorido */
+        .footer-infografia {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .footer-infografia h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Sección completa ancho */
+        .seccion-completa {
+            padding: 3rem;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        }
+
+        .titulo-seccion {
+            font-size: 2.5rem;
+            color: #ff4500;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .seccion-principal {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-infografia h1 {
+                font-size: 2.5rem;
+            }
+
+            .planetas-comparacion {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="infografia">
+        <!-- Header -->
+        <div class="header-infografia">
+            <h1>☀️ EL SOL</h1>
+            <p>La Estrella que Ilumina Nuestro Sistema Solar</p>
+        </div>
+
+        <!-- Sección principal dividida -->
+        <div class="seccion-principal">
+            <!-- Columna izquierda -->
+            <div class="col-izq">
+                <h2 class="titulo-seccion" style="font-size: 2rem; text-align: left;">🔥 Características</h2>
+                
+                <div class="sol-central"></div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-numero">5,500°C</div>
+                        <div class="stat-label">Temperatura Superficie</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-numero">15M °C</div>
+                        <div class="stat-label">Temperatura Núcleo</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-numero">1.39M km</div>
+                        <div class="stat-label">Diámetro</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-numero">99.86%</div>
+                        <div class="stat-label">Masa del Sistema Solar</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-numero">4,600M</div>
+                        <div class="stat-label">Años de Edad</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-numero">8 min</div>
+                        <div class="stat-label">Luz a la Tierra</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna derecha -->
+            <div class="col-der">
+                <h2 class="titulo-seccion" style="font-size: 2rem; text-align: left;">🌈 Estructura Interna</h2>
+                
+                <div class="capas-visuales">
+                    <div class="capa-visual">
+                        <div class="capa-color capa-1"></div>
+                        <div class="capa-info">
+                            <h3>1. Núcleo</h3>
+                            <p>15 millones °C - Fusión nuclear</p>
+                        </div>
+                    </div>
+
+                    <div class="capa-visual">
+                        <div class="capa-color capa-2"></div>
+                        <div class="capa-info">
+                            <h3>2. Zona Radiativa</h3>
+                            <p>Transferencia de energía por radiación</p>
+                        </div>
+                    </div>
+
+                    <div class="capa-visual">
+                        <div class="capa-color capa-3"></div>
+                        <div class="capa-info">
+                            <h3>3. Zona Convectiva</h3>
+                            <p>Corrientes de plasma caliente</p>
+                        </div>
+                    </div>
+
+                    <div class="capa-visual">
+                        <div class="capa-color capa-4"></div>
+                        <div class="capa-info">
+                            <h3>4. Fotosfera</h3>
+                            <p>Superficie visible - 5,500°C</p>
+                        </div>
+                    </div>
+
+                    <div class="capa-visual">
+                        <div class="capa-color capa-5"></div>
+                        <div class="capa-info">
+                            <h3>5. Cromosfera</h3>
+                            <p>Atmósfera rojiza durante eclipses</p>
+                        </div>
+                    </div>
+
+                    <div class="capa-visual">
+                        <div class="capa-color capa-6"></div>
+                        <div class="capa-info">
+                            <h3>6. Corona</h3>
+                            <p>Capa exterior - 2 millones °C</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparación de tamaño -->
+        <div class="seccion-completa">
+            <h2 class="titulo-seccion">📏 Comparación de Tamaño</h2>
+            <div class="comparacion">
+                <div class="planetas-comparacion">
+                    <div class="planeta-item">
+                        <div class="planeta-circulo sol-comparacion"></div>
+                        <p><strong>SOL</strong><br>1,391,000 km</p>
+                    </div>
+
+                    <div class="planeta-item">
+                        <div class="planeta-circulo jupiter-comparacion"></div>
+                        <p><strong>JÚPITER</strong><br>139,820 km</p>
+                    </div>
+
+                    <div class="planeta-item">
+                        <div class="planeta-circulo tierra-comparacion"></div>
+                        <p><strong>TIERRA</strong><br>12,742 km</p>
+                    </div>
+                </div>
+                <p style="margin-top: 2rem; color: #666; font-size: 1.2rem;">
+                    <strong>🌍 Cabrian 1.3 millones de Tierras dentro del Sol</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Datos curiosos -->
+        <div class="col-izq" style="width: 100%;">
+            <h2 class="titulo-seccion">✨ Datos Fascinantes</h2>
+            
+            <div class="dato-curioso">
+                <strong>Energía increíble:</strong> El Sol produce cada segundo la misma energía que 100 mil millones de bombas nucleares.
+            </div>
+
+            <div class="dato-curioso">
+                <strong>Pérdida de masa:</strong> Pierde 4 millones de toneladas de masa por segundo convertidas en energía.
+            </div>
+
+            <div class="dato-curioso">
+                <strong>Año cósmico:</strong> Tarda 225-250 millones de años en completar una órbita alrededor del centro de la Vía Láctea.
+            </div>
+
+            <div class="dato-curioso">
+                <strong>Futuro gigante roja:</strong> En 5,000 millones de años se expandirá y posiblemente engullirá a la Tierra.
+            </div>
+
+            <div class="dato-curioso">
+                <strong>Composición:</strong> 73% hidrógeno, 25% helio, 2% elementos más pesados.
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-infografia">
+            <h3>🌟 El Sol: Fuente de Vida</h3>
+            <p>Sin el Sol, no habría vida, clima ni energía en la Tierra</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">© 2025 - Infografía Educativa del Sol</p>
+        </div>
+    </div>
+</body>
+</html>
